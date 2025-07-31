@@ -1,9 +1,19 @@
 import React, { useState } from "react";
 import africaImage from "../assets/africa_image.png";
 import logo from "../assets/aladinn_logo.png";
+import Homepage from "../pages/Homepage";
+import { Link } from "react-router-dom";
 
 const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
+
+  const navLinks=[
+        {name: "HOME", path: "/"},
+        {name: "ABOUT US", path: "/aboutpage"},
+        {name: "SERVICE", path: "/service"},
+        {name: "PROJECTS", path: "/projects"},
+        {name: "CONTACT", path: "/contact"}
+    ];
 
   return (
     <header
@@ -11,7 +21,7 @@ const Header = () => {
     //   style={{ backgroundImage: `url(${africaImage})` }}
     >
       {/* Overlay */}
-      <div className="absolute inset-0 bg-no-repeat bg-cover max-w-lg mt-{9}" style={{ backgroundImage: `url(${africaImage})` }}></div>
+      <div className="absolute inset-0 bg-no-repeat bg-cover max-w-lg mt-{7}" style={{ backgroundImage: `url(${africaImage})` }}></div>
 
       {/* Navigation */}
       <div className="relative z-10 px-7 py-4 flex items-center justify-between">
@@ -20,10 +30,10 @@ const Header = () => {
 
         {/* Desktop Nav */}
         <nav className="hidden md:flex space-x-7 text-lg items-center">
-          {["HOME", "ABOUT US", "SERVICE", "PROJECTS", "BLOG"].map((item) => (
-            <a key={item} href="#" className="hover:text-blue-300 font-medium">
-              {item}
-            </a>
+          {navLinks.map((link) => (
+            <Link key={link.name} to={link.path} className="hover:text-blue-300 font-medium">
+              {link.name}
+            </Link>
           ))}
           <button className="ml-3 bg-blue-800 text-white font-semibold px-5 py-2 rounded-xl hover:bg-blue-200 transition">
             BUILD WITH US
@@ -65,7 +75,7 @@ const Header = () => {
       {/* Mobile Menu */}
       {menuOpen && (
         <div className="md:hidden px-6 pb-6 space-y-4 relative z-10">
-          {["HOME", "ABOUT US", "SERVICE", "PROJECTS", "BLOG"].map((item) => (
+          {["HOME", "ABOUT US", "SERVICE", "PROJECTS", "CONTACT"].map((item) => (
             <a key={item} href="#" className="block text-white font-medium">
               {item}
             </a>

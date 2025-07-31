@@ -1,29 +1,19 @@
-import React from "react";
-import Header from "./components/Header";
-// import HeroSection from "./components/HeroSection";
-import Services from "./components/Services";
-import Projects from "./components/Projects";
-import Testimonials from "./components/Testimonials";
-import Footer from "./components/Footer";
-import Carousel from "./components/Carousel";
-import BlogSection from "./components/BlogSection";
+import { HashRouter as Router, Routes, Route } from "react-router-dom";
+import Layout from "./components/LayOut";
+import Homepage from "./pages/Homepage";
+import About from "./pages/Aboutpage"
 
-import "slick-carousel/slick/slick.css";
-import "slick-carousel/slick/slick-theme.css";
-
-const App = () => {
+function App() {
   return (
-    <div className="bg-white text-gray-800">
-      <Header />
-      <Carousel />
-      {/* <HeroSection /> */}
-      <Services />
-      <Projects />
-      <BlogSection />
-      <Testimonials />
-      <Footer />
-    </div>
+    <Router>
+      <Routes>
+        <Route path="/" element={<Homepage/>} />
+        <Route element={<Layout/>}>
+          <Route path="/aboutpage" element={<About/>} />
+        </Route>
+      </Routes>
+    </Router>
   );
-};
+}
 
 export default App;

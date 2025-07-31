@@ -22,7 +22,7 @@ const services = [
 const Services = () => {
   return (
     <section className="py-16 px-4 text-center bg-gray-50">
-      <button class="bg-blue-200 text-blue-800 font-bold py-3 px-6 mb-7 text-lg rounded-xl shadow hover:bg-blue-300 transition">
+      <button className="bg-blue-200 text-blue-800 font-bold py-3 px-6 mb-7 text-lg rounded-xl shadow hover:bg-blue-300 transition">
         WHAT WE DO
       </button>
       <h2 className="text-4xl text-blue-800 font-bold mb-8 m-3">
